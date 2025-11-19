@@ -3,14 +3,14 @@
 A production-style recommender built on MovieLens 100K with implicit feedback, leave-last-out evaluation, and ready-to-use artifacts. Includes training, evaluation, and a CLI demo for top-N recommendations.
 
 ## Highlights
-- **End-to-end pipeline:** download → preprocess → leave-last-out split → train implicit ALS → compute Recall@10/NDCG@10 → save artifacts.
-- **Portfolio-ready assets:** pickled model (`als_model.pkl`), user/item maps, item titles, metrics JSON.
-- **Fast demo CLI:** `python recommend.py --user-id 42` prints top movies for that user.
-- **Extensible:** swap in BPR/LightFM, add re-rankers, or wrap with FastAPI for serving.
+- End-to-end pipeline: download -> preprocess -> leave-last-out split -> train implicit ALS -> compute Recall@10/NDCG@10 -> save artifacts.
+- Portfolio-ready assets: pickled model (`als_model.pkl`), user/item maps, item titles, metrics JSON.
+- Fast demo CLI: `python recommend.py --user-id 42` prints top movies for that user.
+- Extensible: swap in BPR/LightFM, add re-rankers, or wrap with FastAPI for serving.
 
 ## Results (default config)
-- `Recall@10`: **0.1283**
-- `NDCG@10`: **0.0689**
+- Recall@10: **0.1283**
+- NDCG@10: **0.0689**
 - Artifacts saved under `artifacts/`.
 
 ## Quickstart
@@ -35,10 +35,10 @@ python recommend.py --user-id 42
 - `artifacts/` — precomputed model, mappings, and metrics from the latest run.
 
 ## Implementation notes
-- **Split:** leave-last-out per user (timestamp order) to approximate next-item prediction.
-- **Implicit feedback:** ratings are log-scaled to confidence then scaled by `alpha` (default 40).
-- **Filtering:** during eval we filter previously seen items from recs.
-- **Threading:** implicit emits OpenBLAS thread warnings; set `OPENBLAS_NUM_THREADS=1` if you see contention.
+- Split: leave-last-out per user (timestamp order) to approximate next-item prediction.
+- Implicit feedback: ratings are log-scaled to confidence then scaled by `alpha` (default 40).
+- Filtering: during eval we filter previously seen items from recs.
+- Threading: implicit emits OpenBLAS thread warnings; set `OPENBLAS_NUM_THREADS=1` if you see contention.
 
 ## Ideas for next iterations
 1) Add a FastAPI/Streamlit UI to browse recs and capture feedback.  
